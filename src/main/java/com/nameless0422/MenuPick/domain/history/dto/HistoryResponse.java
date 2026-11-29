@@ -5,6 +5,7 @@ import com.nameless0422.MenuPick.domain.history.MealSlot;
 
 import com.nameless0422.MenuPick.domain.history.RecommendationFeedback;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.util.List;
@@ -128,6 +129,23 @@ public class HistoryResponse {
     }
 
     public record LabelCount(String label, long count) {}
+
+    /**
+     * 주간 돌아보기(D-096). 이번 주는 월요일부터 오늘까지, 지난주는 월~일 전체다.
+     *
+     * @param weekStart 이번 주 월요일(Asia/Seoul)
+     * @param today     오늘(Asia/Seoul). 이번 주가 며칠째인지 화면이 말하게 한다
+     */
+    public record WeeklyRecapResponse(LocalDate weekStart, LocalDate today, WeekStats thisWeek, WeekStats lastWeek) {}
+
+    /**
+     * 한 주의 먹은 기록.
+     *
+     * @param menuCount  그 주에 먹은 서로 다른 메뉴 수
+     * @param categories 그 주에 먹은 카테고리, 많이 먹은 순(같으면 이름순)
+     * @param topMenu    그 주에 가장 자주 먹은 메뉴. 두 번 이상일 때만 — 한 번씩이면 "가장 자주"가 아니다
+     */
+    public record WeekStats(long eaten, int menuCount, List<LabelCount> categories, LabelCount topMenu) {}
 
     /** {@code lastPickedAt}이 null이면 한 번도 뽑힌 적이 없다는 뜻이다. */
     public record ForgottenMenu(Long menuId, String name, LocalDateTime lastPickedAt) {}

@@ -27,6 +27,7 @@ async function installApi(page: Page) {
         memo: null, filterConditions: [], recommendationFeedback: null }], hasNext: false, nextCursor: null },
       "/api/v1/history/nutrition": { periodDays: 7, days: [], slots: [], totalKcal: 0, knownMeals: 0, unknownMeals: 0, averageKcal: null, truncated: false },
       "/api/v1/menus/1/nutrition": { menuId: 1, kcalPerServing: null, foodReference: null, version: 0 },
+      "/api/v1/history/weekly": { weekStart: "2026-09-14", today: "2026-09-17", thisWeek: { eaten: 0, menuCount: 0, categories: [], topMenu: null }, lastWeek: { eaten: 0, menuCount: 0, categories: [], topMenu: null } },
       "/api/v1/history/summary": { periodDays: 30, picks: 1, eaten: 1, categories: [], menus: [], forgottenMenus: [] },
       "/api/v1/history/calendar": { month: url.searchParams.get("month"), entries: [], truncated: false },
       "/api/v1/pick": { historyId: 1, menu, restaurants: [], reasons: [] },

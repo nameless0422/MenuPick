@@ -71,6 +71,7 @@ async function installApi(page: Page) {
         memo: null, filterConditions: [], recommendationFeedback: null }], hasNext: false, nextCursor: null },
       "/api/v1/history/nutrition": summary(Number(url.searchParams.get("days") ?? 7)),
       "/api/v1/menus/1/nutrition": { menuId: 1, kcalPerServing: null, foodReference: null, version: 0 },
+      "/api/v1/history/weekly": { weekStart: "2026-09-14", today: "2026-09-17", thisWeek: { eaten: 0, menuCount: 0, categories: [], topMenu: null }, lastWeek: { eaten: 0, menuCount: 0, categories: [], topMenu: null } },
       "/api/v1/history/summary": { periodDays: 30, picks: 1, eaten: 1, categories: [], menus: [], forgottenMenus: [] },
       "/api/v1/history/calendar": { month: url.searchParams.get("month"), entries: [1,1,4,9,9,9,15,20].map((d, i) => ({ id: i + 1, menuName: ["김치찌개","짬뽕","초밥","라멘"][i % 4], restaurantName: "동네 식탁", visitedAt: `${url.searchParams.get("month")}-${String(d).padStart(2,"0")}T12:30:00` })), truncated: false },
       "/api/v1/pick": { historyId: 1, menu, restaurants: [], reasons: [] },

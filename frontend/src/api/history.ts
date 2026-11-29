@@ -239,6 +239,33 @@ export async function fetchEatingSummary(days?: number) {
   return unwrap(res);
 }
 
+export interface WeekStats {
+  /** 그 주에 먹은 끼니 수. 기준은 EatingSummary.eaten과 같다. */
+  eaten: number;
+  /** 서로 다른 메뉴 수. */
+  menuCount: number;
+  /** 그 주에 먹은 카테고리, 많이 먹은 순. */
+  categories: LabelCount[];
+  /** 두 번 이상 먹은 메뉴 중 가장 많은 것. 없으면 null — 한 번씩이면 "가장 자주"가 아니다. */
+  topMenu: LabelCount | null;
+}
+
+export interface WeeklyRecap {
+  /** 이번 주 월요일, "YYYY-MM-DD"(Asia/Seoul). */
+  weekStart: string;
+  /** 오늘, "YYYY-MM-DD"(Asia/Seoul). */
+  today: string;
+  /** 월요일부터 오늘까지. */
+  thisWeek: WeekStats;
+  /** 지난주 월~일 전체. */
+  lastWeek: WeekStats;
+}
+
+export async function fetchWeeklyRecap() {
+  const res = await http.get<ApiResponse<WeeklyRecap>>("/api/v1/history/weekly");
+  return unwrap(res);
+}
+
 export type RecommendationFeedback = "ACCEPTED" | "REJECTED";
 
 export interface PlaceChoiceResult {

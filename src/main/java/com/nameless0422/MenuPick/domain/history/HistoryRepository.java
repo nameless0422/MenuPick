@@ -281,6 +281,30 @@ public interface HistoryRepository extends JpaRepository<History, Long> {
     }
 
     /**
+     * {@code [from, until)}에 내가 먹은 기록을 카테고리마다 한 행씩 준다(주간 돌아보기, D-096).
+     *
+     * <p>카테고리가 없는 메뉴도 빠지지 않게 left join이다 — 그런 행은 {@code category}가 null이다.
+     * 카테고리 수만큼 행이 늘어나므로 횟수는 {@code historyId}로 중복을 걷어 세야 한다.
+     */
+    @Query("select h.id as historyId, h.recommendedAt as eatenAt, m.id as menuId, m.name as menuName, " +
+            "c as category " +
+            "from History h join h.menu m left join m.categories c " +
+            "where h.user.id = :userId and h.recommendedAt >= :from and h.recommendedAt < :until " +
+            "and (h.isVisited = true or h.recommendationFeedback = :accepted)")
+    List<EatenRow> findMyEatenBetween(@Param("userId") Long userId,
+                                      @Param("from") LocalDateTime from,
+                                      @Param("until") LocalDateTime until,
+                                      @Param("accepted") RecommendationFeedback accepted);
+
+    interface EatenRow {
+        Long getHistoryId();
+        LocalDateTime getEatenAt();
+        Long getMenuId();
+        String getMenuName();
+        String getCategory();
+    }
+
+    /**
      * 오랫동안 안 뽑힌 내 메뉴. 한 번도 안 뽑힌 것이 먼저 온다(MySQL은 ASC에서 NULL이 앞).
      *
      * <p>기간을 보지 않는다 — "최근 30일에 안 뽑혔다"가 아니라 "마지막이 언제였나"를 묻는

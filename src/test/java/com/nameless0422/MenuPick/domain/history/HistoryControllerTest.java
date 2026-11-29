@@ -88,6 +88,7 @@ class HistoryControllerTest extends AbstractControllerTest {
     @MockitoBean private HistoryPlaceService historyPlaceService;
     @MockitoBean private EatingSummaryService eatingSummaryService;
     @MockitoBean private HistoryExportService historyExportService;
+    @MockitoBean private WeeklyRecapService weeklyRecapService;
 
     @Test void exportsAnAttachmentWithoutCaching() throws Exception {
         byte[] csv = "\uFEFF메뉴\r\n국수\r\n".getBytes(java.nio.charset.StandardCharsets.UTF_8);
@@ -335,6 +336,31 @@ class HistoryControllerTest extends AbstractControllerTest {
         mockMvc.perform(get("/api/v1/history/summary").with(authentication(AUTH)).param("days", "99999"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.periodDays").value(30));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/history/weekly - 이번 주와 지난주를 준다, 대표 메뉴가 없으면 비운다")
+    void getWeeklyRecap() throws Exception {
+        given(weeklyRecapService.recap(1L)).willReturn(new HistoryResponse.WeeklyRecapResponse(
+                java.time.LocalDate.of(2026, 11, 23), java.time.LocalDate.of(2026, 11, 26),
+                new HistoryResponse.WeekStats(3, 2, List.of(new HistoryResponse.LabelCount("한식", 2)),
+                        new HistoryResponse.LabelCount("김치찌개", 2)),
+                new HistoryResponse.WeekStats(1, 1, List.of(), null)));
+
+        mockMvc.perform(get("/api/v1/history/weekly").with(authentication(AUTH)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.weekStart").value("2026-11-23"))
+                .andExpect(jsonPath("$.data.today").value("2026-11-26"))
+                .andExpect(jsonPath("$.data.thisWeek.eaten").value(3))
+                .andExpect(jsonPath("$.data.thisWeek.categories[0].label").value("한식"))
+                .andExpect(jsonPath("$.data.thisWeek.topMenu.label").value("김치찌개"))
+                .andExpect(jsonPath("$.data.lastWeek.topMenu").doesNotExist());
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/history/weekly - 미인증 시 401")
+    void getWeeklyRecap_unauthorized() throws Exception {
+        mockMvc.perform(get("/api/v1/history/weekly")).andExpect(status().isUnauthorized());
     }
 
     @Test
