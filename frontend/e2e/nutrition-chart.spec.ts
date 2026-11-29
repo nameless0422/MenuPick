@@ -48,6 +48,7 @@ test("열량 기록을 끼니별 막대로 보여 주고 7일·30일을 바꿔 �
       asked.push(url.searchParams.get("days") ?? "");
       return respond(summary(Number(url.searchParams.get("days") ?? 7)));
     }
+    if (url.pathname === "/api/v1/history/weekly") return respond({ weekStart: "2026-09-14", today: "2026-09-17", thisWeek: { eaten: 0, menuCount: 0, categories: [], topMenu: null }, lastWeek: { eaten: 0, menuCount: 0, categories: [], topMenu: null } });
     if (url.pathname === "/api/v1/history/summary") return respond({ periodDays: 30, picks: 0, eaten: 0, categories: [], menus: [], forgottenMenus: [] });
     if (url.pathname === "/api/v1/history/calendar") return respond({ month: url.searchParams.get("month"), entries: [], truncated: false });
     if (url.pathname === "/api/v1/history") return respond({ histories: [], nextCursor: null, hasNext: false });

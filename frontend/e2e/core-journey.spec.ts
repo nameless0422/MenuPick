@@ -165,6 +165,7 @@ async function installFakeApi(page: Page) {
       return api(route, { needed: false, menus: [] });
     }
     if (path === "/api/v1/history/nutrition" && method === "GET") return api(route, { periodDays: 7, days: [], slots: [], totalKcal: 0, knownMeals: 0, unknownMeals: 0, averageKcal: null, truncated: false });
+    if (path === "/api/v1/history/weekly" && method === "GET") return api(route, { weekStart: "2026-09-14", today: "2026-09-17", thisWeek: { eaten: 0, menuCount: 0, categories: [], topMenu: null }, lastWeek: { eaten: 0, menuCount: 0, categories: [], topMenu: null } });
     if (path === "/api/v1/history/summary" && method === "GET") {
       return api(route, {
         periodDays: 30, picks: picked ? 1 : 0, eaten: visited ? 1 : 0,
