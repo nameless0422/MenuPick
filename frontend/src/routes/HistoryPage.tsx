@@ -16,6 +16,7 @@ import { apiErrorMessage as errorMessage } from "../api/http";
 import "./HistoryPage.css";
 import VisitCalendar from "./VisitCalendar";
 import EatingSummary from "./EatingSummary";
+import WeeklyRecap from "./WeeklyRecap";
 import HistoryMemo from "./HistoryMemo";
 import HistoryVisitTime from "./HistoryVisitTime";
 import HistoryExport from "./HistoryExport";
@@ -131,6 +132,7 @@ export default function HistoryPage() {
       : `${keyword ? "검색 결과 " : ""}픽 기록 ${histories.length}개`;
 
   const overview = <div className="history-overview">
+    <MobileSection title="이번 주 돌아보기"><WeeklyRecap /></MobileSection>
     <MobileSection title="식사 통계"><EatingSummary /></MobileSection>
     <MobileSection title="열량 기록"><NutritionSummary /></MobileSection>
     <MobileSection title="방문 달력"><VisitCalendar /></MobileSection>

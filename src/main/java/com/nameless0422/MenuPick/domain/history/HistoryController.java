@@ -29,6 +29,7 @@ public class HistoryController {
     private final HistoryPlaceService historyPlaceService;
     private final EatingSummaryService eatingSummaryService;
     private final HistoryExportService historyExportService;
+    private final WeeklyRecapService weeklyRecapService;
 
     @GetMapping("/export")
     public ResponseEntity<byte[]> export(
@@ -100,6 +101,13 @@ public class HistoryController {
             @AuthenticationPrincipal Long userId,
             @RequestParam(required = false) Integer days) {
         return ResponseEntity.ok(ApiResponse.ok(eatingSummaryService.summarize(userId, days)));
+    }
+
+    /** 이번 주(월~오늘)와 지난주(월~일)의 먹은 기록. 근거는 {@link WeeklyRecapService}. */
+    @GetMapping("/weekly")
+    public ResponseEntity<ApiResponse<HistoryResponse.WeeklyRecapResponse>> getWeeklyRecap(
+            @AuthenticationPrincipal Long userId) {
+        return ResponseEntity.ok(ApiResponse.ok(weeklyRecapService.recap(userId)));
     }
 
     @GetMapping("/calendar")

@@ -21,6 +21,11 @@ vi.mock("../api/history", () => ({
   fetchEatingSummary: vi.fn().mockResolvedValue({
     periodDays: 30, picks: 0, eaten: 0, categories: [], menus: [], forgottenMenus: [],
   }),
+  fetchWeeklyRecap: vi.fn().mockResolvedValue({
+    weekStart: "2026-09-14", today: "2026-09-17",
+    thisWeek: { eaten: 0, menuCount: 0, categories: [], topMenu: null },
+    lastWeek: { eaten: 0, menuCount: 0, categories: [], topMenu: null },
+  }),
   fetchHistoryCalendar: vi.fn().mockResolvedValue({ month: "2026-09", entries: [], truncated: false }),
   validateHistoryCalendar: vi.fn(),
   fetchMenuRestaurants: vi.fn(),
