@@ -46,7 +46,7 @@ test("선택한 조건의 다음 페이지 기록도 CSV로 받고 초과 오류
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("button", { name: "CSV 내려받기", exact: true }).click();
   const download = await downloadPromise;
-  expect(download.suggestedFilename()).toBe("menupick-history.csv");
+  expect(download.suggestedFilename()).toBe("menupick-history_최근30일_방문.csv");
   const contents = await readFile((await download.path())!);
   expect([...contents.subarray(0, 3)]).toEqual([0xef, 0xbb, 0xbf]);
   expect(contents.toString("utf8")).toBe(csv);
