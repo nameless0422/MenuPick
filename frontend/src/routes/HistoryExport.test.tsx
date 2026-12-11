@@ -37,7 +37,7 @@ it("목록 페이지와 무관하게 적용한 조건으로 파일을 내려받�
   await user.click(screen.getByRole("button", { name: "CSV 내려받기" }));
   await waitFor(() => expect(fetchCsvMock).toHaveBeenCalledWith(30, true, "국수"));
   expect(createUrl).toHaveBeenCalledWith(blob);
-  expect(clicks).toEqual([{ href: "blob:http://localhost/history-export", filename: "menupick-history.csv" }]);
+  expect(clicks).toEqual([{ href: "blob:http://localhost/history-export", filename: "menupick-history_최근30일_방문.csv" }]);
   expect(screen.getByRole("status")).toHaveTextContent("최근 30일·방문·검색어 '국수'");
   expect(document.querySelector("a[download]")).toBeNull();
 });

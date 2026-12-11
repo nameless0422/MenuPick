@@ -10,11 +10,13 @@ export default function HistoryExport(filters: Filters) {
   const download = useMutation({
     mutationFn: (selected: Filters) => fetchHistoryCsv(selected.days, selected.visited, selected.keyword || undefined),
     onSuccess: (blob, selected) => {
+      const period = selected.days === 3650 ? "전체 기간" : `최근 ${selected.days}일`;
+      const state = selected.visited === undefined ? "모든 방문 상태" : selected.visited ? "방문" : "미방문";
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       try {
         link.href = url;
-        link.download = "menupick-history.csv";
+        link.download = `menupick-history_${period.replaceAll(" ", "")}_${state.replaceAll(" ", "")}.csv`;
         document.body.append(link);
         link.click();
       } finally {
@@ -22,8 +24,6 @@ export default function HistoryExport(filters: Filters) {
         // 브라우저가 다운로드를 시작할 시간을 준 뒤 메모리의 파일 URL을 해제한다.
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       }
-      const period = selected.days === 3650 ? "전체 기간" : `최근 ${selected.days}일`;
-      const state = selected.visited === undefined ? "모든 방문 상태" : selected.visited ? "방문" : "미방문";
       setNotice(`${period}·${state}${selected.keyword ? `·검색어 '${selected.keyword}'` : ""} 조건의 CSV 다운로드를 시작했습니다.`);
     },
   });
