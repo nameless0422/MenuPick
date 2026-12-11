@@ -50,7 +50,8 @@ FROM nginx:1.30.7-alpine
 # 2026-11-27 HIGH 6건(CVE-2026-11979, CVE-2026-86138~86143)이 r4·r5에서 고쳐졌다. 최소 버전을 적어 둔다 —
 # 줄이 그대로면 빌드 캐시가 옛 r3 레이어를 재사용해 업그레이드가 실제로 일어나지 않는다(그날 CI가 그랬다).
 RUN apk upgrade --no-cache libxslt libxml2 \
- && apk add --no-cache 'libxml2>=2.13.9-r5'
+ && apk add --no-cache 'libxml2>=2.13.9-r5' 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' \
+      'ssl_client>=1.37.0-r32' 'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0'
 
 COPY --from=build /app/dist /usr/share/nginx/html
 COPY nginx.conf /etc/nginx/conf.d/default.conf

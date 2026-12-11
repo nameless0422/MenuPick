@@ -30,6 +30,7 @@ FROM eclipse-temurin:17-jre-jammy
 RUN apt-get update \
     && apt-get upgrade -y --no-install-recommends \
     && apt-get install -y --no-install-recommends curl \
+    && for pkg in libc6 libc-bin locales; do dpkg --compare-versions "$(dpkg-query -W -f='${Version}' "$pkg")" ge 2.35-0ubuntu3.19 || exit 1; done \
     && rm -rf /var/lib/apt/lists/*
 
 # 컨테이너 탈출 시 피해를 줄이기 위해 non-root로 실행한다.
